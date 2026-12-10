@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #171717;
+  --theme-background: #f8f9ff;
+  --theme-surface: #ffffff;
+  --theme-surface-subtle: #f8f9ff;
+  --theme-surface-muted: #f1f5f9;
+  --theme-border: #e2e8f0;
+  --theme-border-strong: #cbd5e1;
+  --theme-text-primary: #111827;
+  --theme-text-secondary: #64748b;
+  --theme-text-muted: #94a3b8;
+  --theme-primary: #4f46e5;
+  --theme-primary-hover: #4338ca;
+  --theme-primary-container: #eef2ff;
+  --theme-success: #22c55e;
+  --theme-warning: #f59e0b;
+  --theme-danger: #ef4444;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html.dark {
+  color-scheme: dark;
+  --background: #0b0d17;
+  --foreground: #f1f5f9;
+  --theme-background: #0b0d17;
+  --theme-surface: #121524;
+  --theme-surface-subtle: #1a1e33;
+  --theme-surface-muted: #1a1e33;
+  --theme-border: #262b45;
+  --theme-border-strong: #363d60;
+  --theme-text-primary: #f1f5f9;
+  --theme-text-secondary: #94a3b8;
+  --theme-text-muted: #94a3b8;
+  --theme-primary: #4f46e5;
+  --theme-primary-hover: #4338ca;
+  --theme-primary-container: #1e1b4b;
+  --theme-success: #22c55e;
+  --theme-warning: #f59e0b;
+  --theme-danger: #ef4444;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Existing light utility classes remain the source of truth for Light Mode.
+   In Dark Mode, these semantic overrides map those same surfaces onto tokens. */
+html.dark body,
+html.dark [class~="bg-[#F8F9FF]"] { background-color: var(--theme-background); }
+html.dark [class~="bg-white"],
+html.dark [class~="bg-[#FFFFFF]"],
+html.dark [class~="bg-[#FFFFFF]/95"] { background-color: var(--theme-surface); }
+html.dark [class~="bg-[#F1F5F9]"],
+html.dark [class~="bg-[#F8F9FF]"] { background-color: var(--theme-surface-subtle); }
+html.dark [class~="border-[#E2E8F0]"],
+html.dark [class~="border-[#CBD5E1]"] { border-color: var(--theme-border); }
+html.dark [class~="border-red-200"] { border-color: #7f1d1d; }
+html.dark [class~="text-[#111827]"],
+html.dark [class~="text-[#334155]"],
+html.dark [class~="text-[#475569]"] { color: var(--theme-text-primary); }
+html.dark [class~="text-[#64748B]"],
+html.dark [class~="text-[#94A3B8]"] { color: var(--theme-text-secondary); }
+
+/* Indigo fills become the subtle primary container used in the dark palette. */
+html.dark [class~="bg-[#EEF2FF]"],
+html.dark [class~="hover:bg-[#EEF2FF]"],
+html.dark [class~="hover:bg-[#F8F9FF]"],
+html.dark [class~="hover:bg-[#F1F5F9]"],
+html.dark [class~="focus:bg-[#FFFFFF]"] { background-color: var(--theme-primary-container); }
+html.dark [class~="text-[#4338CA]"],
+html.dark [class~="text-[#3730A3]"] { color: #c7d2fe; }
+html.dark [class~="hover:text-[#111827]"] { color: var(--theme-text-primary); }
+html.dark [class~="hover:text-[#4338CA]"] { color: #c7d2fe; }
+html.dark [class~="bg-[#F8F9FF]/50"] { background-color: #14182a; }
+html.dark [class~="bg-[#EEF2FF]/50"] { background-color: #171a30; }
+html.dark [class~="hover:bg-[#E0E7FF]"] { background-color: #25294a; }
+
+html.dark [data-column] {
+  background-color: #1a1e33;
+  border-color: var(--theme-border);
+}
+html.dark [class~="bg-[#FEF3C7]"],
+html.dark [class~="bg-[#DCFCE7]"],
+html.dark [class~="bg-[#FEE2E2]"],
+html.dark [class~="bg-red-50"],
+html.dark [class~="bg-indigo-50"] { background-color: #1a1e33; }
+html.dark [class~="text-red-700"],
+html.dark [class~="text-red-800"],
+html.dark [class~="text-red-600"],
+html.dark [class~="text-indigo-800"] { color: #fca5a5; }
+html.dark [class~="text-[#92400E]"] { color: #fcd34d; }
+html.dark [class~="text-[#166534]"] { color: #86efac; }
+html.dark [class~="text-[#991B1B]"] { color: #fca5a5; }
+html.dark [class~="border-[#C7D2FE]"] { border-color: #363d60; }
+html.dark [class~="bg-[#DC2626]"] { background-color: #ef4444; }
+html.dark [class~="min-h-screen"][class~="bg-[#F8F9FF]"] { background-color: var(--theme-background); }
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color-scheme: dark;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #64748b; }
